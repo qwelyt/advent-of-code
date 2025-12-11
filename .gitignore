@@ -21,4 +21,4 @@
 # vendor/
 
 **/*input.txt
-**/*test-input.txt
+**/*test-input*.txt
