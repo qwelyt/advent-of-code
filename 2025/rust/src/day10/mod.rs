@@ -103,46 +103,6 @@ fn parse(input: &str) -> Vec<Machine> {
         .expect("Should have input")
 }
 
-fn parse_line(line: String) -> (Vec<bool>, Vec<Vec<usize>>, Vec<usize>) {
-    let split = line.split(" ").collect::<Vec<&str>>();
-    let lamps = split
-        .first()
-        .map(|&str| &str[1..str.len() - 1])
-        .map(|str| {
-            str.chars()
-                .map(|c| match c {
-                    '.' => false,
-                    '#' => true,
-                    _ => false,
-                })
-                .collect::<Vec<bool>>()
-        })
-        .expect("Should have first");
-    let joltages = split
-        .last()
-        .map(|&str| &str[1..str.len() - 1])
-        .map(|str| {
-            str.split(",")
-                .map(|c| c.parse::<usize>().unwrap())
-                .collect::<Vec<usize>>()
-        })
-        .expect("Should have last");
-
-    let buttons = split
-        .iter()
-        .skip(1)
-        .take(split.len() - 2)
-        .map(|&str| &str[1..str.len() - 1])
-        .map(|str| {
-            str.split(",")
-                .map(|c| c.parse::<usize>().unwrap())
-                .collect::<Vec<usize>>()
-        })
-        .collect::<Vec<Vec<usize>>>();
-
-    (lamps, buttons, joltages)
-}
-
 #[derive(Debug)]
 struct Machine {
     lamps: Vec<bool>,
