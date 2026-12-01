@@ -1,6 +1,6 @@
 ###### JavaScript
 **/node_modules
-
+.idea/
 
 
 ###### Golang
@@ -22,3 +22,4 @@
 
 **/*input.txt
 **/*test-input*.txt
+**/target

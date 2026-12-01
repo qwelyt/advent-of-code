@@ -175,6 +175,43 @@ impl Edge {
     }
 }
 
+
+struct UnionFind {
+    nodes: Vec<usize>,
+    size: Vec<usize>,
+}
+impl UnionFind {
+    fn new(nodes: usize) -> UnionFind {
+        Self {
+            nodes: (0..nodes).collect(),
+            size: vec![1; nodes],
+        }
+    }
+
+    fn find(&mut self, node: usize) -> usize {
+        if self.nodes[node] != node {
+            self.nodes[node] = self.find(self.nodes[node]);
+        }
+        self.nodes[node]
+    }
+
+    fn union(&mut self, a: usize, b: usize) -> bool{
+        let da = self.find(a);
+        let db = self.find(b);
+        if da == db {
+            return false;
+        }
+        if self.size[da] < self.size[db] {
+            self.nodes[da] = db;
+            self.size[db] += self.size[da];
+        } else {
+            self.nodes[db] = da;
+            self.size[da] += self.size[db];
+        }
+        true
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
