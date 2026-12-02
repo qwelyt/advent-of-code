@@ -1,9 +1,11 @@
 extern crate core;
 mod day1;
+mod day2;
 mod util;
 
 fn main() {
     util::time_all(|| {
         day1::solve();
+        day2::solve();
     })
 }
