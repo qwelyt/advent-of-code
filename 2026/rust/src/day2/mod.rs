@@ -76,7 +76,7 @@ fn steps(program: Vec<char>, waypoints: [char; 6]) -> i32 {
 
     steps
 }
-fn quick_steps(program: HashMap<char, i32>, step_order: [char; 6]) -> i32 {
+fn _quick_steps(program: HashMap<char, i32>, step_order: [char; 6]) -> i32 {
     let mut steps = 0;
     for (i, c) in step_order.iter().enumerate() {
         steps += program.get(c).unwrap() * 6 - i as i32
