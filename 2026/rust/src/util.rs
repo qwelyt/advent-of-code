@@ -23,12 +23,15 @@ pub fn time_all(f: fn()) {
     )
 }
 
+#[allow(dead_code)]
 pub fn timed<T>(label:&str, f: impl FnOnce() -> T) -> T {
     let start = Instant::now();
     let result = f();
     println!("{label}: {:?}", start.elapsed().as_nanos());
     result
 }
+
+#[allow(dead_code)]
 pub fn bench<T>(iters: u32, mut f: impl FnMut() -> T) -> Duration {
     // warm up
     for _ in 0..10 {

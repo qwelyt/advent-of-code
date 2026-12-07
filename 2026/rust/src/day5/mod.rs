@@ -1,4 +1,4 @@
-use crate::util::{bench, time, timed};
+use crate::util::time;
 use std::collections::{BinaryHeap, HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
