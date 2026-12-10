@@ -63,7 +63,7 @@ mod tests {
     #[test]
     fn real_b() {
         let input = "src/day1/input.txt";
-        assert_eq!(0, part_b(input));
+        assert_eq!(39373224, part_b(input));
     }
 
     #[test]
