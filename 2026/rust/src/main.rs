@@ -8,6 +8,7 @@ mod day6;
 mod day7;
 mod day8;
 mod day9;
+mod day10;
 mod util;
 
 fn main() {
@@ -21,5 +22,6 @@ fn main() {
         day7::solve();
         day8::solve();
         day9::solve();
+        day10::solve();
     })
 }
