@@ -152,8 +152,8 @@ fn neighbors(grid: &Vec<Vec<char>>, pos: (usize, usize)) -> Vec<(usize, usize)> 
     neighbors
 }
 fn bfs_multi(grid: &Vec<Vec<char>>, start: char, end: char) -> Option<usize> {
-    let start_pos = find_all(grid, &'@');
-    let end_pos = find_all(grid, &'S');
+    let start_pos = find_all(grid, &start);
+    let end_pos = find_all(grid, &end);
     let distances = distances(grid, &end_pos);
 
     let mut best = HashMap::<Vec<(usize,usize)>, usize>::from([(start_pos.clone(), 0)]);
